@@ -21,8 +21,9 @@ st.set_page_config(
 
 @st.cache_resource
 def connect_database():
-    client = MongoClient("mongodb://localhost:27017/")
+    client = MongoClient(st.secrets["MONGO_URI"])
     db = client["ticket_management"]
+    tickets = db["tickets"]
     return db
 
 
